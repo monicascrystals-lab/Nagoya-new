@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { favourites } from '../data/favourites'
+import SpecularButton from './SpecularButton'
+import { useTheme } from '../context/ThemeContext'
 
 const slides = [
-  { name: 'California Roll', detail: 'Sushi', image: '/images/fixed-back.jpg' },
-  { name: 'Dragon Roll', detail: 'Chef Special', image: '/images/fixed-back.jpg' },
-  { name: 'Ramen', detail: 'Chinese Food', image: '/images/fixed-back.jpg' },
-  { name: 'Steamed Dumplings', detail: 'Chinese Food', image: '/images/fixed-back.jpg' },
+  { name: 'California Roll', detail: 'Sushi', image: favourites[1].image },
+  { name: 'Dragon Roll', detail: 'Chef Special', image: favourites[0].image },
+  { name: 'Ramen', detail: 'Chinese Food', image: favourites[4].image },
+  { name: 'Steamed Dumplings', detail: 'Chinese Food', image: favourites[5].image },
 ]
 
 export default function MenuSlider() {
+  const navigate = useNavigate()
+  const { theme } = useTheme()
   const [index, setIndex] = useState(0)
   const [touchStart, setTouchStart] = useState<number | null>(null)
   const move = (delta: number) => setIndex(i => (i + delta + slides.length) % slides.length)
@@ -43,7 +48,26 @@ export default function MenuSlider() {
           {slides.map((slide, i) => <button key={slide.name} className={i === index ? 'active' : ''} onClick={() => setIndex(i)} aria-label={`Show ${slide.name}`} />)}
         </div>
       </div>
-      <Link className="button button-primary" to="/menu">View Full Menu</Link>
+      <SpecularButton
+        size="lg"
+        radius={40}
+        tint="#ef4444"
+        tintOpacity={0.04}
+        textColor={theme === 'light' ? '#b83232' : '#f5f5f5'}
+        lineColor="#8d080d"
+        baseColor="#b83232"
+        intensity={1}
+        idleIntensity={0.35}
+        shineSize={14}
+        shineFade={40}
+        thickness={1.5}
+        glow={1.5}
+        followMouse
+        proximity={250}
+        onClick={() => navigate('/menu')}
+      >
+        View Full Menu
+      </SpecularButton>
     </section>
   )
 }

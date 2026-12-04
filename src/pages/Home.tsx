@@ -1,19 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Pause, Play, MapPin, Phone } from 'lucide-react'
 import { business } from '../data/business'
 import { favourites } from '../data/favourites'
 import MenuSlider from '../components/MenuSlider'
 import CircularGallery from '../components/CircularGallery'
+import SpecularButton from '../components/SpecularButton'
+import { useTheme } from '../context/ThemeContext'
 
-const favouriteGalleryItems = favourites.map(({ name, image, alt }) => ({
+const galleryTitles = [
+  'Salmon roses.',
+  'Sweet and Sour pork',
+  'Chicken Chop Suey.',
+  'Egg Foo Yong.',
+  'Deep Fried Ice Cream.',
+  'Steamed Dumplings.',
+  'Prawn Spring Rolls.',
+]
+
+const favouriteGalleryItems = favourites.map(({ image, alt }, index) => ({
   image,
-  text: name,
+  text: galleryTitles[index],
   alt,
 }))
 
 export default function Home() {
   const location = useLocation()
+  const navigate = useNavigate()
+  const { theme } = useTheme()
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(true)
 
@@ -31,6 +45,7 @@ export default function Home() {
       setPlaying(false)
     }
   }
+  const specularTextColor = theme === 'light' ? '#b83232' : '#f5f5f5'
 
   return (
     <main>
@@ -44,8 +59,48 @@ export default function Home() {
           <h1>Where tradition<br /><em>meets the table.</em></h1>
           <p className="hero-copy">Authentic Japanese sushi and Chinese cuisine, served in the heart of Westdene.</p>
           <div className="hero-actions">
-            <Link className="button button-primary" to="/menu">View Menu</Link>
-            <button className="button button-outline" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>Contact Us</button>
+            <SpecularButton
+              className="hero-specular-button"
+              size="md"
+              radius={40}
+              tint="#ef4444"
+              tintOpacity={0.04}
+              textColor={specularTextColor}
+              lineColor="#8d080d"
+              baseColor="#b83232"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={14}
+              shineFade={40}
+              thickness={1.5}
+              glow={1.5}
+              followMouse
+              proximity={250}
+              onClick={() => navigate('/menu')}
+            >
+              View Menu
+            </SpecularButton>
+            <SpecularButton
+              className="hero-specular-button"
+              size="md"
+              radius={40}
+              tint="#ef4444"
+              tintOpacity={0.04}
+              textColor={specularTextColor}
+              lineColor="#8d080d"
+              baseColor="#b83232"
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={14}
+              shineFade={40}
+              thickness={1.5}
+              glow={1.5}
+              followMouse
+              proximity={250}
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Contact Us
+            </SpecularButton>
           </div>
         </div>
         <button className="video-control" onClick={toggleVideo} aria-label={playing ? 'Pause background video' : 'Play background video'}>
@@ -85,7 +140,7 @@ export default function Home() {
             autoScroll={1.1}
             snap
             grayscale={false}
-            showTitles={false}
+            showTitles
             openOnClick
             intro
           />
@@ -107,8 +162,49 @@ export default function Home() {
           <p className="eyebrow">Visit Nagoya</p>
           <h2>Find us in Westdene</h2>
           <div className="contact-row"><MapPin /><div><strong>Address</strong><p>{business.address}</p></div></div>
-          <div className="contact-row"><Phone /><div><strong>Telephone</strong><p><a href={`tel:${business.telephone.replace(/\s/g, '')}`}>{business.telephone}</a></p></div></div>
-          <a className="button button-primary" href={business.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
+        <div className="contact-row"><Phone /><div><strong>Telephone</strong><p><a href={`tel:${business.telephone.replace(/\s/g, '')}`}>{business.telephone}</a>{business.alternateTelephone && <><br /><a href={`tel:${business.alternateTelephone.replace(/\s/g, '')}`}>{business.alternateTelephone}</a></>}</p></div></div>
+        <div className="contact-actions">
+          <SpecularButton
+            size="lg"
+            radius={40}
+            tint="#ef4444"
+            tintOpacity={0.04}
+            textColor={specularTextColor}
+            lineColor="#8d080d"
+            baseColor="#b83232"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={14}
+            shineFade={40}
+            thickness={1.5}
+            glow={1.5}
+            followMouse
+            proximity={250}
+            onClick={() => { window.location.href = `tel:${business.telephone.replace(/\s/g, '')}` }}
+          >
+            Call Us
+          </SpecularButton>
+          <SpecularButton
+            size="lg"
+            radius={40}
+            tint="#ef4444"
+            tintOpacity={0.04}
+            textColor={specularTextColor}
+            lineColor="#8d080d"
+            baseColor="#b83232"
+            intensity={1}
+            idleIntensity={0.35}
+            shineSize={14}
+            shineFade={40}
+            thickness={1.5}
+            glow={1.5}
+            followMouse
+            proximity={250}
+            onClick={() => window.open(business.mapsUrl, '_blank', 'noopener,noreferrer')}
+          >
+            Get Directions
+          </SpecularButton>
+        </div>
         </div>
         <div className="map">
           <iframe title="Nagoya Restaurant location" src="https://www.google.com/maps?q=49%202nd%20Avenue%2C%20Westdene%2C%20Bloemfontein%2C%20South%20Africa&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
