@@ -60,7 +60,7 @@ h1,h2,h3 { font-family: "Noto Serif JP", serif; margin-top: 0; }
 .hero-actions { display:flex; gap:12px; margin-top:32px; }
 .video-control { position:absolute; z-index:3; right:24px; bottom:24px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(0,0,0,.35); color:white; display:grid; place-items:center; cursor:pointer; }
 
-.about { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:80px; min-height:520px; }
+.about { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:80px; min-height:520px; }
 .about-mark { min-height:420px; display:grid; place-items:center; background:white; border:1px solid var(--border); overflow:hidden; }
 .about-mark img { width:min(330px,65%); max-height:380px; object-fit:contain; }
 .about-copy h2 { font-size:clamp(2.6rem,5vw,5.2rem); line-height:1; letter-spacing:-.04em; }

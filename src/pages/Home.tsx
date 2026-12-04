@@ -111,9 +111,7 @@ export default function Home() {
       <section className="about section" id="about">
         <div className="about-mark"><img src="/images/nagoya_black_characters.png" alt="Nagoya Japanese characters" /></div>
         <div className="about-copy">
-          <p className="eyebrow">Our story</p>
-          <h2>Japanese craft.<br />Chinese warmth.</h2>
-          <p>Nagoya brings the precision of Japanese sushi together with the rich, comforting flavours of Chinese cuisine.</p>
+          <h2>The art of<br />Nagoya Dining</h2>
           <p className="muted">The full restaurant story is available for the owner to add.</p>
         </div>
       </section>

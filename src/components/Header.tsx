@@ -33,7 +33,7 @@ export default function Header() {
       </button>
       <nav className={open ? 'nav-open' : ''} aria-label="Primary navigation">
         <button onClick={() => { setOpen(false); navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>Home</button>
-        <button onClick={() => goHomeSection('about')}>About Us</button>
+        <button onClick={() => goHomeSection('about')}>Our Story</button>
         <button onClick={() => goHomeSection('favourites')}>Customer Favourites</button>
         <Link to="/menu" onClick={() => setOpen(false)}>Menu</Link>
         <button onClick={() => goHomeSection('contact')}>Contact Us</button>

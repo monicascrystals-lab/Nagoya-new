@@ -10,6 +10,7 @@ export default function Footer() {
           <img className="footer-logo" src="/images/nagoya_wordmark.png" alt="Nagoya Restaurant" />
           <p>{business.address}</p>
           <a href={`tel:${business.telephone.replace(/\s/g, '')}`}>{business.telephone}</a>
+          {business.alternateTelephone && <a href={`tel:${business.alternateTelephone.replace(/\s/g, '')}`}>{business.alternateTelephone}</a>}
         </div>
         <div>
           <h3>Opening Hours</h3>
@@ -17,7 +18,7 @@ export default function Footer() {
         </div>
         <div>
           <h3>Explore</h3>
-          <Link to="/">Home</Link><Link to="/#about">About Us</Link><Link to="/menu">Full Menu</Link>
+          <Link to="/">Home</Link><Link to="/#about">Our Story</Link><Link to="/menu">Full Menu</Link>
           <Link to="/terms-of-service">Terms of Service</Link><Link to="/privacy-policy">Privacy Policy</Link>
         </div>
         <div>
