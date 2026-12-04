@@ -1,5 +1,5 @@
 export type MenuPrice = { label?: string; price: number }
-export type MenuItem = { name: string; prices: MenuPrice[] }
+export type MenuItem = { name: string; prices: MenuPrice[]; details?: string[] }
 export type MenuSubcategory = { name: string; items: MenuItem[]; choice?: string }
 export type MenuCategory = { name: string; subcategories: MenuSubcategory[] }
 
@@ -8,6 +8,11 @@ const item = (name: string, price: number, label?: string): MenuItem => ({
   prices: [{ label, price }],
 })
 const variants = (name: string, prices: MenuPrice[]): MenuItem => ({ name, prices })
+const platter = (name: string, price: number, details: string[]): MenuItem => ({
+  name,
+  prices: [{ price }],
+  details,
+})
 
 export const menuCategories: MenuCategory[] = [
   {
@@ -51,13 +56,13 @@ export const menuCategories: MenuCategory[] = [
     name: 'Platters',
     subcategories: [
       { name: 'Platters', items: [
-        variants('Platter 1 (14pcs)', [{price:122}]),
-        variants('Platter 2 (22pcs)', [{price:182}]),
-        variants('Platter 3 (20pcs)', [{price:185}]),
-        variants('Platter 4 (20pcs)', [{price:225}]),
-        variants('Platter 5 (36pcs)', [{price:260}]),
-        variants('Platter 6 (52pcs)', [{price:340}]),
-        variants('Family Platter (86pcs)', [{price:730}]),
+        platter('Platter 1 (14pcs)', 122, ['2pcs Bean Curd', '4pcs Roses', '8pcs California Roll']),
+        platter('Platter 2 (22pcs)', 182, ['4pcs Nigiri', '8pcs California Roll', '2pcs Bean Curd', '8pcs Rainbow Roll']),
+        platter('Platter 3 (20pcs)', 185, ['4pcs Roses', '8pcs California Roll', '8pcs Fashion Sandwich']),
+        platter('Platter 4 (20pcs)', 225, ['4pcs Roses', '8pcs Queen Roll', '2pcs Bean Curd', '2pcs Nigiri', '4pcs Sashimi']),
+        platter('Platter 5 (36pcs)', 260, ['4pcs Bean Curd', '8pcs Fashion Sandwich', '8pcs California Roll', '8pcs Maki', '8pcs Fried Salmon Roll']),
+        platter('Platter 6 (52pcs)', 340, ['4pcs Roses', '8pcs Rainbow Roll', '8pcs Fashion Sandwich', '16pcs California Roll', '16pcs Maki']),
+        platter('Family Platter (86pcs)', 730, ['8pcs Nigiri', '24pcs Maki', '16pcs California Roll', '8pcs Rainbow Roll', '8pcs King Roll', '8pcs Fashion Sandwiches', '8pcs Roses', '6pcs Sashimi']),
       ] },
     ],
   },

@@ -10,14 +10,17 @@ export default function MenuPage() {
 
   const visibleSubcategories = useMemo(() => category.subcategories.map(sub => ({
     ...sub,
-    items: sub.items.filter(item => item.name.toLowerCase().includes(query.toLowerCase())),
+    items: sub.items.filter(item =>
+      item.name.toLowerCase().includes(query.toLowerCase()) ||
+      item.details?.some(detail => detail.toLowerCase().includes(query.toLowerCase())),
+    ),
   })).filter(sub => sub.items.length > 0), [category, query])
 
   return (
     <main className="menu-page" id="menu-top">
       <section className="menu-hero">
         <p className="eyebrow">Nagoya Restaurant</p>
-        <h1>Digital Menu</h1>
+        <h1>Menu</h1>
       </section>
       <div className="menu-shell">
         <div className="menu-toolbar">
@@ -42,7 +45,10 @@ export default function MenuPage() {
                     {sub.choice && <p className="choice-note">{sub.choice}</p>}
                     {sub.items.map(dish => (
                       <article className="menu-item" key={dish.name}>
-                        <h3>{dish.name}</h3>
+                        <div className="menu-item-copy">
+                          <h3>{dish.name}</h3>
+                          {dish.details && <p className="menu-item-details">{dish.details.join(' · ')}</p>}
+                        </div>
                         <div className="prices">{dish.prices.map((p, i) => <span key={i}>{p.label && <small>{p.label}</small>}<strong>R{p.price}</strong></span>)}</div>
                       </article>
                     ))}

@@ -28,7 +28,10 @@ export default function MenuSlider() {
 
   return (
     <section className="menu-preview" id="menu-preview">
-      <div className="section-heading"><p>From our kitchen</p><h2>A Taste of Nagoya</h2></div>
+      <div className="section-heading">
+        <p>From our kitchen</p>
+        <h2 className="menu-preview-title">A Taste of <img className="menu-preview-wordmark" src="/images/nagoya_wordmark.png" alt="Nagoya" /></h2>
+      </div>
       <div className="slider" onTouchStart={e => setTouchStart(e.touches[0].clientX)} onTouchEnd={e => {
         if (touchStart === null) return
         const delta = e.changedTouches[0].clientX - touchStart

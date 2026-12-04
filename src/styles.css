@@ -66,7 +66,7 @@ h1,h2,h3 { font-family: "Noto Serif JP", serif; margin-top: 0; }
 .about-copy h2 { font-size:clamp(2.6rem,5vw,5.2rem); line-height:1; letter-spacing:-.04em; }
 .about-copy > p:not(.eyebrow) { max-width:540px; line-height:1.8; }
 
-.favourites { position:relative; min-height:760px; overflow:hidden; background:url('/images/fixed-back.jpg') center/cover fixed; color:white; }
+.favourites { position:relative; min-height:646px; overflow:hidden; background:url('/images/fixed-back.jpg') center/cover fixed; color:white; }
 .favourites::before { content:""; position:absolute; z-index:0; inset:0; background:rgba(18,24,38,.84); }
 .favourites-heading { position:absolute; z-index:3; top:70px; left:max(24px,calc((100vw - 1180px)/2)); }
 .favourites-heading h2 { font-size:clamp(2.8rem,5vw,5rem); }
@@ -80,6 +80,8 @@ h1,h2,h3 { font-family: "Noto Serif JP", serif; margin-top: 0; }
 
 .menu-preview { padding:110px max(24px,calc((100vw - 1180px)/2)); text-align:center; }
 .section-heading h2 { font-size:clamp(2.8rem,5vw,4.8rem); }
+.menu-preview-title { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.2em; }
+.menu-preview-wordmark { display:inline-block; width:clamp(130px,22vw,250px); height:auto; object-fit:contain; transform:translateY(.15em); }
 .slider { position:relative; width:min(900px,100%); margin:40px auto 38px; overflow:hidden; }
 .slider-track { display:flex; transition:transform .65s cubic-bezier(.2,.7,.2,1); }
 .slide { position:relative; flex:0 0 100%; height:480px; }
@@ -131,6 +133,8 @@ h1,h2,h3 { font-family: "Noto Serif JP", serif; margin-top: 0; }
 .menu-items { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding:4px 4px 20px; }
 .choice-note { grid-column:1/-1;color:var(--red);font-size:.84rem;font-weight:600;margin:4px 0 12px; }
 .menu-item { min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--border);padding:10px 0; }
+.menu-item-copy { min-width:0; }
+.menu-item-details { margin:6px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55; }
 .menu-item h3 { margin:0;font-family:Inter,sans-serif;font-size:.92rem;font-weight:600; }
 .prices { display:flex;gap:12px;align-items:center;color:var(--red);white-space:nowrap; }
 .prices span { display:flex;flex-direction:column;align-items:flex-end; }.prices small { color:var(--muted);font-size:.68rem; }
@@ -152,7 +156,7 @@ h1,h2,h3 { font-family: "Noto Serif JP", serif; margin-top: 0; }
   .section { padding:75px 20px }.header { padding:0 20px }.header-sticky { padding:0 20px }
   .hero { min-height:600px }.hero-content { width:auto;margin:0;padding:80px 20px 40px }.hero-content h1 { font-size:3.25rem }.hero-actions { flex-direction:column;align-items:flex-start }.hero-actions .button { width:180px }
   .about-mark { min-height:270px }.about-copy h2 { font-size:2.8rem }
-  .favourites { min-height:620px }.favourites-heading { top:45px }.favourites-gallery { inset:130px 0 0; }
+  .favourites { min-height:527px }.favourites-heading { top:45px }.favourites-gallery { inset:130px 0 0; }
   .hours-row { font-size:.9rem }.slide { height:390px }.slide-caption { left:24px;bottom:28px }.slide-caption h3 { font-size:1.55rem }.menu-preview { padding:75px 20px }
   .contact { gap:40px }.footer-grid { grid-template-columns:1fr }.footer { padding:55px 20px 28px }
   .menu-shell { padding:0 16px }.menu-items { grid-template-columns:1fr }.menu-item { min-height:58px }.category-tabs { padding-top:28px }.menu-toolbar { justify-content:stretch }.search-box { width:100% }
